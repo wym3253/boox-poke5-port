@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // 直接给墨水屏驱动 /dev/ebc 发命令的调试工具（需要 root）。接口见 docs/02-刷新接口.md。
-// 编译：toolchain/zig/ziglang/zig.exe cc -target aarch64-linux-musl -static -Os -s -o ebcctl ebcctl.c
+// 编译：local/toolchain/zig/ziglang/zig.exe cc -target aarch64-linux-musl -static -Os -s -o local/out/ebcctl tools/ebcctl/ebcctl.c
 //   ebcctl send <波形> <0局部|1整屏> <flags> [上 左 宽 高]   重刷最后一帧，并打印从提交到面板空闲的毫秒数
 //   ebcctl set <命令号> <整数>                              例如 set 0x700a 1 开启 Regal
 //   ebcctl wait                                            等全部刷新完成
@@ -11,7 +11,7 @@
 #include <sys/ioctl.h>
 #include <time.h>
 #include <unistd.h>
-#include "../../include/ebc.h"
+#include "ebc.h"
 
 static long ms(void) {
     struct timespec t;

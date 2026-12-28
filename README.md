@@ -6,7 +6,7 @@
 
 > [!WARNING]
 > - 刷机会清空全部数据，也可能变砖。Poke5 没有已知的按键能进 EDL，动手前请先备好退路。
-> - `tools/make_boot.py` 生成的是**调试用** boot：adb 不需要授权，adb shell 可以直接取得 root。任何人插上线就能控制设备，不要用于日常。
+> - `boot/make_boot.py` 生成的是**调试用** boot：adb 不需要授权，adb shell 可以直接取得 root。任何人插上线就能控制设备，不要用于日常。
 > - 垫片里的地址只对国版固件 **4.0.2（build 10749）** 有效，其他版本会自动停用，屏幕不会刷新。
 
 ## 现状（2026-12-28）
@@ -24,8 +24,8 @@
 ## 工作原理
 官方系统每出一帧，都会用私有命令告诉合成服务该刷新哪里。通用系统不发这个命令，所以画面照常合成，屏幕却不动。
 
-1. **垫片**（[`epdcshim.c`](device/epdcshim/epdcshim.c)）装进官方合成服务，在每帧提交前补发一条刷新。
-2. **`booxd`**（[`booxd.c`](device/epdcshim/booxd.c)）转发前光亮度，并在亮屏时恢复触摸供电。
+1. **垫片**（[`epdcshim.c`](module/epdcshim.c)）装进官方合成服务，在每帧提交前补发一条刷新。
+2. **`booxd`**（[`booxd.c`](module/booxd.c)）转发前光亮度，并在亮屏时恢复触摸供电。
 3. **面板波形**要从官方固件取出，放进 system 镜像，否则内核会改用另一种屏幕的波形。
 
 ## 文档
@@ -39,14 +39,17 @@
 | [06 后续工作](docs/06-后续工作.md) | 可优化的地方，以及怎样去掉 Magisk |
 
 ## 目录
-- `device/epdcshim/`：垫片、`booxd` 和 Magisk 模块
-- `device/overlay.d/`、`device/bootlog/`：放进 boot 的调试脚本和开机日志程序
-- `device/ebcctl/`：直接给屏幕驱动发命令的调试工具
-- `include/ebc.h`：还原出的 `/dev/ebc` 接口
-- `tools/`：解包固件，生成 boot 和 super
-- `checksums/`：所用官方文件的 SHA-256
+| 目录 | 内容 |
+|---|---|
+| `boot/` | 生成调试用 boot：开机脚本、开机日志程序和读取工具 |
+| `super/` | 生成 super：取出面板波形、写进通用镜像、替换 system |
+| `module/` | 垫片、`booxd` 和 Magisk 模块；`files/` 是模块里原样安装的文件 |
+| `tools/` | 解密和解包固件、查询官方更新、恢复内核符号；`ebcctl/` 是屏幕驱动的调试工具和接口定义 |
+| `checksums/` | 所用官方文件的 SHA-256 |
+| `docs/` | 文档 |
+| `local/` | 只在本机，不进 git：固件、设备备份、EDL 工具、编译器和生成物 |
 
-仓库**不含**官方固件、专有库、面板波形和 EDL 程序，需要从自己的设备或官方更新包取得。这些文件放在 `firmware/`、`blobs/`、`edl/`、`toolchain/`，已被 git 忽略。
+仓库**不含**官方固件、专有库、面板波形和 EDL 程序，需要从自己的设备或官方更新包取得。
 
 ## 来源与许可
 - 垫片的整屏画面保护来自 [jonaseck2/boox-note5](https://github.com/jonaseck2/boox-note5)（Apache-2.0），其余按 Poke5 重写。

@@ -1,15 +1,15 @@
 # SPDX-License-Identifier: Apache-2.0
 """Build libbooxepdc.so and booxd, and pack the Magisk module.
 
-usage: build.py [zig.exe]      (default: toolchain/zig/ziglang/zig.exe)
-Output: libbooxepdc.so, booxd and boox_epdc.zip in firmware/shim/
+usage: build.py [zig.exe]      (default: local/toolchain/zig/ziglang/zig.exe)
+Output: libbooxepdc.so, booxd and boox_epdc.zip in local/out/
 """
 import os, subprocess, sys, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.join(HERE, "..", "..")
-ZIG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "toolchain", "zig", "ziglang", "zig.exe")
-OUT = os.path.join(ROOT, "firmware", "shim")
+ROOT = os.path.join(HERE, "..")
+ZIG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "local", "toolchain", "zig", "ziglang", "zig.exe")
+OUT = os.path.join(ROOT, "local", "out")
 CC = [ZIG, "cc", "-target", "aarch64-linux-android.30", "-O2", "-fPIC", "-nostdlib", "-shared", "-g0",
       "-fno-stack-protector", "-fno-sanitize=all", "-ffreestanding"]
 # Link stubs only carry names; the composer loads the device's own libraries.
@@ -39,10 +39,10 @@ subprocess.run([ZIG, "cc", "-target", "aarch64-linux-musl", "-static", "-Os", "-
                 os.path.join(HERE, "booxd.c")], check=True)
 
 with zipfile.ZipFile(os.path.join(OUT, "boox_epdc.zip"), "w", zipfile.ZIP_DEFLATED) as z:
-    module = os.path.join(HERE, "module")
-    for d, _, names in os.walk(module):
+    files = os.path.join(HERE, "files")
+    for d, _, names in os.walk(files):
         for name in sorted(names):
-            z.write(os.path.join(d, name), os.path.relpath(os.path.join(d, name), module))
+            z.write(os.path.join(d, name), os.path.relpath(os.path.join(d, name), files))
     for name in ("LICENSE", "NOTICE"):
         z.write(os.path.join(ROOT, name), name)
     z.write(booxd, "booxd")

@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
 # 在新系统上以 root 运行：恢复 Magisk 运行文件并放好垫片模块，重启后生效。
-# 先把 databin.tar（firmware/magisk/）、libbooxepdc.so 和 booxd（firmware/shim/）、整个 module/ 目录推到 $T
+# 先把 databin.tar、libbooxepdc.so、booxd 和整个 files/ 目录推到 $T，见 docs/03-安装步骤.md 第 6 步
 set -e
 T=/data/local/tmp/bx
 tar -C /data/adb -xf $T/databin.tar
 chown -R 0:0 /data/adb/magisk; chmod -R 755 /data/adb/magisk
 M=/data/adb/modules/boox_epdc
 rm -rf $M; mkdir -p $M/system/vendor/lib64
-cp -r $T/module/. $T/booxd $M/
+cp -r $T/files/. $T/booxd $M/
 cp $T/libbooxepdc.so $M/system/vendor/lib64/
 chown -R 0:0 $M; chmod -R u=rwX,go=rX $M
 chcon -R u:object_r:system_file:s0 $M

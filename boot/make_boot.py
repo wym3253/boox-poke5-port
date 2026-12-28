@@ -4,13 +4,13 @@
 usage: make_boot.py <magisk_patched.img> <adbkey.pub> <out.img>
 
 Input is a header v2 boot image already patched by Magisk. Everything under
-device/overlay.d goes into the ramdisk; avb/avb_keys flags are removed from its fstab files.
+overlay.d (next to this script) goes into the ramdisk; avb/avb_keys flags are removed from its fstab files.
 """
 import hashlib, os, re, struct, subprocess, sys, tempfile, zlib
 
-TOP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-ROOT = os.path.join(TOP, "device", "overlay.d")
-ZIG = os.path.join(TOP, "toolchain", "zig", "ziglang", "zig.exe")
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "overlay.d")
+ZIG = os.path.join(HERE, "..", "local", "toolchain", "zig", "ziglang", "zig.exe")
 PAGE = 4096
 
 
@@ -73,7 +73,7 @@ def build_bootlog():
     with tempfile.TemporaryDirectory() as d:
         out = os.path.join(d, "boox-log")
         subprocess.run([ZIG, "cc", "-target", "aarch64-linux-musl", "-static", "-Os", "-s", "-Wall", "-o", out,
-                        os.path.join(TOP, "device", "bootlog", "bootlog.c")], check=True)
+                        os.path.join(HERE, "bootlog.c")], check=True)
         return open(out, "rb").read()
 
 
