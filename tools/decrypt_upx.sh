@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
 # 把 BOOX 的 update.upx 解密成 OTA zip（AES-128-CFB）。
 # 用法：decrypt_upx.sh <update.upx> <输出.zip> <key> <iv>
 # key 和 iv 是十六进制，各机型不同，见 github.com/Hagb/decryptBooxUpdateUpx 的 BooxKeys.csv。

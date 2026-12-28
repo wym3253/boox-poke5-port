@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Split the boot log area written by device/bootlog into text files.
 
 usage: read_bootlog.py <logdump dump> <output dir>

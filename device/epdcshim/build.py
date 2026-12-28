@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Build libbooxepdc.so and booxd, and pack the Magisk module.
 
 usage: build.py [zig.exe]      (default: toolchain/zig/ziglang/zig.exe)
@@ -42,7 +43,8 @@ with zipfile.ZipFile(os.path.join(OUT, "boox_epdc.zip"), "w", zipfile.ZIP_DEFLAT
     for d, _, names in os.walk(module):
         for name in sorted(names):
             z.write(os.path.join(d, name), os.path.relpath(os.path.join(d, name), module))
-    z.write(os.path.join(HERE, "LICENSE"), "LICENSE")
+    for name in ("LICENSE", "NOTICE"):
+        z.write(os.path.join(ROOT, name), name)
     z.write(booxd, "booxd")
     z.write(so, "system/vendor/lib64/libbooxepdc.so")
 print("built", so)

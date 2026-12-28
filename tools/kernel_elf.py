@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """从 arm64 内核 Image（4.19，RELATIVE kallsyms）恢复符号，输出符号表和裁剪过的 ELF。
 
 usage: kernel_elf.py <Image> <symbols.txt> [<out.elf> <regex>]

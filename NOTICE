@@ -1,0 +1,7 @@
+boox-poke5-port
+Copyright 2026 boox-poke5-port contributors
+
+The full-screen commit guard in device/epdcshim/epdcshim.c is derived from
+jonaseck2/boox-note5 (device/epdcshim, commit 7e3ed40), licensed under the
+Apache License, Version 2.0: https://github.com/jonaseck2/boox-note5
+It was adapted for the BOOX Poke5; the rest of the file was written for this project.

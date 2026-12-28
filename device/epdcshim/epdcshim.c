@@ -7,7 +7,7 @@
 // 于是更新与画面在同一帧提交，和官方系统一致。局部差异由内核自己比较。
 //
 // 整屏画面保护（拒绝窄图层）的做法来自 https://github.com/jonaseck2/boox-note5
-// device/epdcshim（提交 7e3ed40，Apache-2.0，见 LICENSE）；其余部分按 Poke5 重写。
+// device/epdcshim（提交 7e3ed40，Apache-2.0，见根目录的 NOTICE）；其余部分按 Poke5 重写。
 typedef unsigned int u32;
 typedef unsigned long uptr;
 typedef unsigned long long u64;

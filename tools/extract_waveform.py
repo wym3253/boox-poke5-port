@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Extract the panel waveform (/waveform/eink_waveform.wbf) from a raw stock super image.
 
 usage: extract_waveform.py <stock_super.img> <out.wbf>

@@ -1,4 +1,5 @@
 #!/system/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 # Magisk 用它自带的 busybox sh 运行，工作目录是模块目录
 M=${0%/*}
 

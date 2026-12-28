@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """List or extract partitions of a full A/B payload.bin stored inside an OTA zip.
 
 usage: payload.py <zip> list

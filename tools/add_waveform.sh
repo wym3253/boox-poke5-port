@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 # 把面板波形写进 GSI 镜像的 /waveform/（在 Linux 或 WSL 里运行，需要 e2fsprogs）
 # 用法：add_waveform.sh <gsi.img> <eink_waveform.wbf>
 set -e

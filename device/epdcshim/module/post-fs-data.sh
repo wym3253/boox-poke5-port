@@ -1,4 +1,5 @@
 #!/system/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 # 在合成服务启动前运行，用带垫片的 boox_composer（定义在 boot 的 boox.rc）代替官方服务。
 C=/data/adb/boox_boot_count
 n=$(cat $C 2>/dev/null); n=$(( ${n:-0} + 1 ))

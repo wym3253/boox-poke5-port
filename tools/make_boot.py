@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Build a boot image with preauthorised adb and without AVB on the logical partitions.
 
 usage: make_boot.py <magisk_patched.img> <adbkey.pub> <out.img>

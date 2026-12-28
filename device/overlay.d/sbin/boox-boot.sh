@@ -1,4 +1,5 @@
 #!/system/bin/sh
+# SPDX-License-Identifier: Apache-2.0
 # 用法：boox-boot.sh adb|root|log|rescue <MAGISKTMP>
 M=$2/magisk
 case $1 in

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 # 在新系统上以 root 运行：恢复 Magisk 运行文件并放好垫片模块，重启后生效。
 # 先把 databin.tar（firmware/magisk/）、libbooxepdc.so 和 booxd（firmware/shim/）、整个 module/ 目录推到 $T
 set -e

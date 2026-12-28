@@ -49,6 +49,7 @@
 仓库**不含**官方固件、专有库、面板波形和 EDL 程序，需要从自己的设备或官方更新包取得。这些文件放在 `firmware/`、`blobs/`、`edl/`、`toolchain/`，已被 git 忽略。
 
 ## 来源与许可
-- 垫片的整屏画面保护来自 [jonaseck2/boox-note5](https://github.com/jonaseck2/boox-note5)（Apache-2.0），其余按 Poke5 重写。`device/epdcshim/` 和 `device/ebcctl/` 以 [Apache-2.0](device/epdcshim/LICENSE) 发布。
-- 其余文件暂未指定许可证。
+- 垫片的整屏画面保护来自 [jonaseck2/boox-note5](https://github.com/jonaseck2/boox-note5)（Apache-2.0），其余按 Poke5 重写。
+- 整个仓库以 [Apache-2.0](LICENSE) 发布，来源说明见 [NOTICE](NOTICE)。
+- 许可证不涵盖官方固件和其中的专有文件，它们归各自的权利人所有。
 - 本项目与 ONYX、LineageOS 官方无关。

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /* 开机黑匣子：把内核日志和 logcat 持续写进闲置的 logdump 分区（64 MiB）。发现 init 要求
  * 进恢复模式时，先保存原因，再清掉这条请求并重启到 EDL，这样电脑可以直接取日志。
  *

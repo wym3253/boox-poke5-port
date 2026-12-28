@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /* Poke5 墨水屏刷新接口。
  * 由官方 libsurfaceflinger.so（10188）和内核 epdc_ioctl（10749）反编译还原。
  * 在设备上调用过 0x700A 和 0x700C，见 device/ebcctl；其余只来自静态分析。

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Build a super image whose slot-0 system_a is a GSI. Everything outside it is kept.
 
 usage: make_super.py <stock_super.img> <gsi.img> <out.img>
