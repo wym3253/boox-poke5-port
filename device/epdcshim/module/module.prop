@@ -1,0 +1,6 @@
+id=boox_epdc
+name=Poke5 e-ink refresh shim
+version=1
+versionCode=1
+author=boox-poke5-port, based on jonaseck2/boox-note5
+description=Lets the stock composer refresh the e-ink panel under a generic system image

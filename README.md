@@ -1,0 +1,54 @@
+# BOOX Poke5 的 LineageOS 移植
+
+在国版 BOOX Poke5 上运行 LineageOS 23.2（Android 16）。官方内核和 vendor 保持不变，只替换 system，用一个小垫片让官方合成服务继续刷新墨水屏。
+
+*LineageOS 23.2 GSI on the BOOX Poke5 (QCS2290), keeping the stock kernel and vendor. A small `LD_PRELOAD` shim makes the stock composer drive the e-ink panel. Documentation is in Chinese.*
+
+> [!WARNING]
+> - 刷机会清空全部数据，也可能变砖。Poke5 没有已知的按键能进 EDL，动手前请先备好退路。
+> - `tools/make_boot.py` 生成的是**调试用** boot：adb 不需要授权，adb shell 可以直接取得 root。任何人插上线就能控制设备，不要用于日常。
+> - 垫片里的地址只对国版固件 **4.0.2（build 10749）** 有效，其他版本会自动停用，屏幕不会刷新。
+
+## 现状（2026-12-28）
+| 项目 | 状态 |
+|---|---|
+| 屏幕、触摸、多指缩放、前光 | ✅ |
+| 电源键、皮套、深度休眠 | ✅ 熄屏待机约 6.8 mA |
+| Wi-Fi（5 GHz）、蓝牙音频 | ✅ |
+| 充电、存储卡识别、时钟 | ✅ |
+| 冷暖光调节、麦克风、OTG、USB-C 耳机 | 未测 |
+| 连续使用一小时 | 未测 |
+
+详情见[硬件测试](docs/05-硬件测试.md)。
+
+## 工作原理
+官方系统每出一帧，都会用私有命令告诉合成服务该刷新哪里。通用系统不发这个命令，所以画面照常合成，屏幕却不动。
+
+1. **垫片**（[`epdcshim.c`](device/epdcshim/epdcshim.c)）装进官方合成服务，在每帧提交前补发一条刷新。
+2. **`booxd`**（[`booxd.c`](device/epdcshim/booxd.c)）转发前光亮度，并在亮屏时恢复触摸供电。
+3. **面板波形**要从官方固件取出，放进 system 镜像，否则内核会改用另一种屏幕的波形。
+
+## 文档
+| 文件 | 内容 |
+|---|---|
+| [01 设备与固件](docs/01-设备与固件.md) | 硬件、分区、固件版本，为什么选 10749 |
+| [02 刷新接口](docs/02-刷新接口.md) | 反编译还原的刷新路径、模式编码和波形 |
+| [03 安装步骤](docs/03-安装步骤.md) | 从官方系统到 LineageOS 的完整流程 |
+| [04 问题与修复](docs/04-问题与修复.md) | 遇到过的故障、原因、检查方法 |
+| [05 硬件测试](docs/05-硬件测试.md) | 已测结果和剩余项目 |
+| [06 后续工作](docs/06-后续工作.md) | 可优化的地方，以及怎样去掉 Magisk |
+
+## 目录
+- `device/epdcshim/`：垫片、`booxd` 和 Magisk 模块
+- `device/overlay.d/`、`device/bootlog/`：放进 boot 的调试脚本和开机日志程序
+- `device/ebcctl/`：直接给屏幕驱动发命令的调试工具
+- `include/ebc.h`：还原出的 `/dev/ebc` 接口
+- `tools/`：解包固件，生成 boot 和 super
+- `checksums/`：所用官方文件的 SHA-256
+
+仓库**不含**官方固件、专有库、面板波形和 EDL 程序，需要从自己的设备或官方更新包取得。这些文件放在 `firmware/`、`blobs/`、`edl/`、`toolchain/`，已被 git 忽略。
+
+## 来源与许可
+- 垫片的整屏画面保护来自 [jonaseck2/boox-note5](https://github.com/jonaseck2/boox-note5)（Apache-2.0），其余按 Poke5 重写。`device/epdcshim/` 和 `device/ebcctl/` 以 [Apache-2.0](device/epdcshim/LICENSE) 发布。
+- 其余文件暂未指定许可证。
+- 本项目与 ONYX、LineageOS 官方无关。

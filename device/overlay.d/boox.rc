@@ -1,0 +1,39 @@
+# 由 tools/make_boot.py 放进 boot 的 overlay.d，Magisk 在开机时并入 init.rc
+# 救援：开机 15 分钟仍未进入系统就重启到 EDL。Poke5 没有可用的按键进 EDL，adb 失效时只能靠它
+service boox_rescue /system/bin/sh ${MAGISKTMP}/boox-boot.sh rescue ${MAGISKTMP}
+    user root
+    group root
+    seclabel u:r:magisk:s0
+    oneshot
+    disabled
+
+# 开机黑匣子，见 device/bootlog/bootlog.c
+service boox_log /system/bin/sh ${MAGISKTMP}/boox-boot.sh log ${MAGISKTMP}
+    user root
+    group root
+    seclabel u:r:magisk:s0
+    oneshot
+    disabled
+
+on post-fs
+    start boox_log
+    start boox_rescue
+
+on post-fs-data
+    exec u:r:magisk:s0 root root -- /system/bin/sh ${MAGISKTMP}/boox-boot.sh adb ${MAGISKTMP}
+
+on property:sys.boot_completed=1
+    exec u:r:magisk:s0 root root -- /system/bin/sh ${MAGISKTMP}/boox-boot.sh root ${MAGISKTMP}
+
+# 带刷新垫片的合成服务，由 boox_epdc 模块的 post-fs-data.sh 启动。
+# 模块缺失或被 Magisk 安全模式停用时没人启动它，系统继续用官方服务。
+# 不能写 capabilities：否则进程以 AT_SECURE 启动，链接器会忽略 LD_PRELOAD。
+service boox_composer /vendor/bin/hw/vendor.qti.hardware.display.composer-service
+    class hal animation
+    user system
+    group graphics drmrpc
+    onrestart restart surfaceflinger
+    socket pps stream 0660 system system
+    writepid /dev/cpuset/system-background/tasks
+    setenv LD_PRELOAD /vendor/lib64/libbooxepdc.so
+    disabled

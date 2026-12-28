@@ -1,0 +1,6 @@
+# 官方固件与专有库：只留在本机，校验值见 checksums/
+/firmware/
+/blobs/
+/edl/
+/toolchain/
+__pycache__/
