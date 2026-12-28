@@ -5,7 +5,7 @@
 *LineageOS 23.2 GSI on the BOOX Poke5 (QCS2290), keeping the stock kernel and vendor. A small `LD_PRELOAD` shim makes the stock composer drive the e-ink panel. Documentation is in Chinese.*
 
 > [!WARNING]
-> - 刷机会清空全部数据，也可能变砖。Poke5 没有已知的按键能进 EDL，动手前请先备好退路。
+> - 刷机会清空全部数据，也可能变砖。Poke5 没有已知的按键能进 EDL，动手前先准备一根 9008 线并[验收](docs/09-9008线与还原.md#验收)。
 > - `boot/make_boot.py` 生成的是**调试用** boot：adb 不需要授权，adb shell 可以直接取得 root。任何人插上线就能控制设备，不要用于日常。
 > - 垫片里的地址只对国版固件 **4.0.2（build 10749）** 有效，其他版本会自动停用，屏幕不会刷新。
 
@@ -32,8 +32,8 @@
 | 路线 | 内容 | 状态 |
 |---|---|---|
 | A | LineageOS 23.2 GSI + 官方内核和 vendor + Magisk 垫片 | 日常可用，即本仓库现在的内容 |
-| [B](docs/07-B路线-源码系统.md) | 自己编译的 LineageOS 23.2 + 官方内核和少量修改的 vendor | 方案，**建议下一步做** |
-| [C](docs/08-C路线-源码内核.md) | LineageOS 24.0 + 6.18 源码内核 + 自编 vendor | 方案，长期目标 |
+| [B](docs/07-B路线-源码系统.md) | 自己编译的 LineageOS 23.2 + 官方内核和少量修改的 vendor | 方案，9008 线验收后**先做它** |
+| [C](docs/08-C路线-源码内核.md) | LineageOS 24.0 + 6.18 源码内核 + 自编 vendor | 方案，长期目标；内核实验可与 B 穿插做 |
 
 B 和 C 都不需要 GSI。
 
@@ -48,6 +48,7 @@ B 和 C 都不需要 GSI。
 | [06 后续工作](docs/06-后续工作.md) | 现有系统还能优化的地方 |
 | [07 B 路线](docs/07-B路线-源码系统.md) | 自己编译系统，保留官方内核，去掉 GSI 和 Magisk |
 | [08 C 路线](docs/08-C路线-源码内核.md) | 内核和 vendor 也自己编译，附屏幕链路规格 |
+| [09 9008 线与还原](docs/09-9008线与还原.md) | 不靠 adb 进 EDL、备份、还原，三条路线共用的退路 |
 
 ## 目录
 | 目录 | 内容 |

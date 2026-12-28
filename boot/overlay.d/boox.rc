@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # 由 boot/make_boot.py 放进 boot 的 overlay.d，Magisk 在开机时并入 init.rc
-# 救援：开机 15 分钟仍未进入系统就重启到 EDL。Poke5 没有可用的按键进 EDL，adb 失效时只能靠它
+# 救援：开机 15 分钟仍未进入系统就重启到 EDL。内核起不来时无效，那时用 9008 线，见 docs/09-9008线与还原.md
 service boox_rescue /system/bin/sh ${MAGISKTMP}/boox-boot.sh rescue ${MAGISKTMP}
     user root
     group root
